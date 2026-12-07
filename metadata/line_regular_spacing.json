@@ -1,0 +1,9 @@
+{
+  "examples": {
+    "json_examples/Examples Node Studies/line_regular_spacing.json": {
+      "title": "Line — Four vertices at unit spacing",
+      "description": "Documentation-inspired reconstruction; numerical settings are explicit and screenshot fidelity still requires visual review.",
+      "documentation": "https://nortikin.github.io/sverchok/docs/nodes/generator/line_mk4.html"
+    }
+  }
+}
