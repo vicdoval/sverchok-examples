@@ -13,7 +13,7 @@ bl_info = {
 
 PROVIDER = "Sverchok Examples"
 EXAMPLES = Path(__file__).resolve().parent / "json_examples"
-CATALOG = "https://vicdoval.github.io/Sverchok-examples/"
+CATALOG = "https://vicdoval.github.io/sverchok-examples/"
 _classes = []
 _menu = None
 

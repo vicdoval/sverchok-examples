@@ -175,6 +175,12 @@ def main():
     if not entries:
         raise SystemExit("Refusing to publish an empty catalog")
     metadata = json.loads((HERE / "example_metadata.json").read_text(encoding="utf-8"))
+    for sidecar in sorted((HERE / "metadata").glob("*.json")):
+        extra = json.loads(sidecar.read_text(encoding="utf-8"))["examples"]
+        overlap = metadata["examples"].keys() & extra.keys()
+        if overlap:
+            raise ValueError(f"Duplicate metadata: {overlap}")
+        metadata["examples"].update(extra)
     apply_metadata(entries, metadata)
     write_site(sources, entries, args.out)
     package_library(args.out)

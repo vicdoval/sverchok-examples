@@ -1,0 +1,42 @@
+name: Blender example validation
+on:
+  push:
+    branches: ['examples/**', main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  blender:
+    runs-on: ubuntu-latest
+    env:
+      BLENDER_VERSION: '4.5.10'
+      SV_REVISION: '5b69166ec2971bde33b489474d6e51ea7bde10c7'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: blender-install
+          key: blender-4.5.10-examples-v1
+      - name: Install Blender
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y libxfixes3 libgl1 libxkbcommon0
+          if [ ! -x blender-install/blender ]; then
+            mkdir -p blender-install
+            curl -fL --retry 3 https://ftp.nluug.nl/pub/graphics/blender/release/Blender4.5/blender-4.5.10-linux-x64.tar.xz | tar -xJ -C blender-install --strip-components=1
+            PY=blender-install/4.5/python/bin/python3.11
+            "$PY" -m ensurepip
+            "$PY" -m pip install 'numpy<2.3' 'scipy<1.17' geomdl scikit-image
+          fi
+      - name: Install Sverchok and the library
+        run: |
+          mkdir -p "$RUNNER_TEMP/sv-scripts/addons"
+          git init "$RUNNER_TEMP/sv-scripts/addons/sverchok"
+          git -C "$RUNNER_TEMP/sv-scripts/addons/sverchok" fetch --depth 1 https://github.com/nortikin/sverchok.git "$SV_REVISION"
+          git -C "$RUNNER_TEMP/sv-scripts/addons/sverchok" checkout --detach FETCH_HEAD
+          ln -s "$GITHUB_WORKSPACE" "$RUNNER_TEMP/sv-scripts/addons/sverchok_examples"
+      - name: Import, evaluate and round-trip JSON
+        env:
+          BLENDER_USER_SCRIPTS: ${{ runner.temp }}/sv-scripts
+        run: blender-install/blender -b --factory-startup --python-exit-code 1 --python tests/blender_examples.py
