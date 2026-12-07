@@ -1,0 +1,99 @@
+[
+  {
+    "id": "library",
+    "title": "Sverchok Examples",
+    "repo": "vicdoval/Sverchok-examples",
+    "ref": "main",
+    "local": true,
+    "roots": [
+      "json_examples"
+    ],
+    "formats": [
+      "json",
+      "zip"
+    ]
+  },
+  {
+    "id": "sverchok",
+    "title": "Sverchok",
+    "repo": "nortikin/sverchok",
+    "ref": "master",
+    "roots": [
+      "json_examples"
+    ],
+    "formats": [
+      "json",
+      "zip"
+    ]
+  },
+  {
+    "id": "open3d",
+    "title": "Sverchok Open3D",
+    "repo": "vicdoval/sverchok-open3d",
+    "ref": "master",
+    "roots": [
+      "json_examples"
+    ],
+    "formats": [
+      "json",
+      "zip"
+    ]
+  },
+  {
+    "id": "architecture",
+    "title": "Sverchok Architecture",
+    "repo": "vicdoval/sverchok-architecture",
+    "ref": "main",
+    "roots": [
+      "json_examples"
+    ],
+    "formats": [
+      "json",
+      "zip",
+      "blend"
+    ]
+  },
+  {
+    "id": "extra",
+    "title": "Sverchok Extra",
+    "repo": "portnov/sverchok-extra",
+    "ref": "master",
+    "roots": [
+      "json_examples",
+      "examples"
+    ],
+    "formats": [
+      "json",
+      "zip",
+      "blend"
+    ]
+  },
+  {
+    "id": "pynite",
+    "title": "Sverchok PyNite",
+    "repo": "vicdoval/Sverchok-PyNite",
+    "ref": "master",
+    "roots": [
+      "json_examples",
+      "examples"
+    ],
+    "formats": [
+      "json",
+      "zip",
+      "blend"
+    ]
+  },
+  {
+    "id": "topologic",
+    "title": "TopologicSverchok",
+    "repo": "wassimj/TopologicSverchok",
+    "ref": "main",
+    "roots": [
+      "examples"
+    ],
+    "formats": [
+      "json",
+      "blend"
+    ]
+  }
+]
