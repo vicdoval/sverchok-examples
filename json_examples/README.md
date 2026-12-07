@@ -1,5 +1,3 @@
 # Offline example library
 
-Place original example JSON exports in categories named `Examples Node Studies`, `Examples Workflows`, `Examples Projects` or `Examples Techniques`. The unique prefix avoids menu name collisions with Sverchok and other extensions.
-
-Keep the bundled library focused on examples maintained in this repository. Do not copy examples from other add-ons merely to index them on the website. No executable example is included in this initial infrastructure commit.
+Store original, validated JSON node trees here under categories prefixed with `Examples `. Documentation screenshots are referenced in `example_metadata.json` at the repository root, not copied into the library. See the root README for the reconstruction workflow.

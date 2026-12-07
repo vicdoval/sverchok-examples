@@ -6,7 +6,8 @@ import subprocess
 import tempfile
 import zipfile
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, urlsplit
+from documentation_inventory import write_inventory
 
 HERE = Path(__file__).resolve().parent
 LIMIT = 16_000_000
@@ -76,6 +77,22 @@ def inspect_file(path):
     if not parsed:
         raise ValueError("No recognized tree in ZIP")
     return [{"id": k, "names": sorted(v)} for k, v in sorted(merged.items())]
+
+
+def apply_metadata(entries, metadata):
+    """Only attach reviewed references to an existing library file."""
+    by_path = {e["path"]: e for e in entries if e["origin"] == "library"}
+    for path, values in metadata["examples"].items():
+        if path not in by_path:
+            raise ValueError(f"Metadata references missing library example: {path}")
+        for key in ("preview", "node_tree_image", "documentation"):
+            if key in values:
+                url = urlsplit(values[key])
+                if url.scheme != "https" or not url.netloc:
+                    raise ValueError(f"Expected an HTTPS URL for {path}: {key}")
+        for key in ("title", "description", "preview", "node_tree_image", "documentation"):
+            if key in values:
+                by_path[path][key] = values[key]
 
 
 def scan(config, root):
@@ -153,8 +170,12 @@ def main():
             source, examples = scan(config, root)
             sources.append(source)
             entries.extend(examples)
+            if sid == "sverchok":
+                write_inventory(root, source["revision"], args.out)
     if not entries:
         raise SystemExit("Refusing to publish an empty catalog")
+    metadata = json.loads((HERE / "example_metadata.json").read_text(encoding="utf-8"))
+    apply_metadata(entries, metadata)
     write_site(sources, entries, args.out)
     package_library(args.out)
     print(f'{len(entries)} examples; {sum(e["nodes"] is not None for e in entries)} with node metadata')

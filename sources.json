@@ -2,7 +2,7 @@
   {
     "id": "library",
     "title": "Sverchok Examples",
-    "repo": "vicdoval/Sverchok-examples",
+    "repo": "vicdoval/sverchok-examples",
     "ref": "main",
     "local": true,
     "roots": [
@@ -37,20 +37,6 @@
     "formats": [
       "json",
       "zip"
-    ]
-  },
-  {
-    "id": "architecture",
-    "title": "Sverchok Architecture",
-    "repo": "vicdoval/sverchok-architecture",
-    "ref": "main",
-    "roots": [
-      "json_examples"
-    ],
-    "formats": [
-      "json",
-      "zip",
-      "blend"
     ]
   },
   {

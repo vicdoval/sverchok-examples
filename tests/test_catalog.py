@@ -3,7 +3,8 @@ import tempfile
 import unittest
 import zipfile
 from pathlib import Path
-from build_catalog import node_info, inspect_file, package_library
+from build_catalog import node_info, inspect_file, package_library, apply_metadata
+from documentation_inventory import inspect_rst
 
 
 class CatalogueTests(unittest.TestCase):
@@ -25,6 +26,20 @@ class CatalogueTests(unittest.TestCase):
             with zipfile.ZipFile(archive, "w") as z:
                 z.write(path, "tree.json")
             self.assertEqual(inspect_file(archive), expected)
+
+    def test_documentation_candidates(self):
+        rst = "Node\n====\n\n.. image:: icon.png\n\nExamples\n--------\n\n.. image:: demo.png\n\nNotes\n-----\n\n.. image:: other.png\n"
+        rows = inspect_rst(rst, Path("docs/nodes/demo.rst"), "abc")
+        self.assertEqual(len(rows), 1)
+        self.assertTrue(rows[0]["image"].endswith("/docs/nodes/demo.png"))
+        self.assertEqual(rows[0]["status"], "needs_visual_review")
+
+    def test_metadata(self):
+        rows = [{"origin": "library", "path": "json_examples/test.json"}]
+        apply_metadata(rows, {"examples": {"json_examples/test.json": {"preview": "https://example.org/demo.png"}}})
+        self.assertEqual(rows[0]["preview"], "https://example.org/demo.png")
+        with self.assertRaises(ValueError):
+            apply_metadata(rows, {"examples": {"missing.json": {}}})
 
     def test_package(self):
         with tempfile.TemporaryDirectory() as temp:
