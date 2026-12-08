@@ -1,0 +1,85 @@
+{
+  "export_version": "0.079",
+  "nodes": {
+    "Matrix In": {
+      "bl_idname": "SvMatrixInNodeMK4",
+      "location": [
+        -280,
+        120
+      ],
+      "width": 190,
+      "height": 100,
+      "hide": false,
+      "label": "",
+      "params": {
+        "scale": [
+          5,
+          3,
+          1
+        ]
+      }
+    },
+    "Box": {
+      "bl_idname": "SvBoxNodeMk2",
+      "location": [
+        0,
+        120
+      ],
+      "width": 190,
+      "height": 100,
+      "hide": false,
+      "label": "",
+      "params": {
+        "Size": 1,
+        "Divx": 1,
+        "Divy": 1,
+        "Divz": 1,
+        "origin": "CENTER"
+      }
+    },
+    "Viewer Draw": {
+      "bl_idname": "SvViewerDrawMk4",
+      "location": [
+        290,
+        120
+      ],
+      "width": 190,
+      "height": 100,
+      "hide": false,
+      "label": "",
+      "params": {
+        "display_verts": true,
+        "display_edges": true,
+        "display_faces": true
+      }
+    }
+  },
+  "update_lists": [
+    [
+      "Matrix In",
+      "Matrices",
+      "Box",
+      "Matrix"
+    ],
+    [
+      "Box",
+      "Vers",
+      "Viewer Draw",
+      "Vertices"
+    ],
+    [
+      "Box",
+      "Edgs",
+      "Viewer Draw",
+      "Edges"
+    ],
+    [
+      "Box",
+      "Pols",
+      "Viewer Draw",
+      "Polygons"
+    ]
+  ],
+  "framed_nodes": {},
+  "groups": {}
+}

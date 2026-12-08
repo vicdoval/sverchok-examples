@@ -1,0 +1,9 @@
+{
+  "examples": {
+    "json_examples/Examples Node Studies/box_scaled_dimensions.json": {
+      "title": "Box — Dimensions 5 × 3 × 1",
+      "description": "Reconstruction of the documented 5 × 3 × 1 box using Matrix In. Screenshot comparison pending.",
+      "documentation": "https://nortikin.github.io/sverchok/docs/nodes/generator/box_mk2.html"
+    }
+  }
+}

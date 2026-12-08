@@ -1,0 +1,67 @@
+{
+  "path": "json_examples/Examples Node Studies/box_scaled_dimensions.json",
+  "nodes": {
+    "Matrix In": "SvMatrixInNodeMK4",
+    "Box": "SvBoxNodeMk2",
+    "Viewer Draw": "SvViewerDrawMk4"
+  },
+  "links": [
+    [
+      "Matrix In",
+      "Matrices",
+      "Box",
+      "Matrix"
+    ],
+    [
+      "Box",
+      "Vers",
+      "Viewer Draw",
+      "Vertices"
+    ],
+    [
+      "Box",
+      "Edgs",
+      "Viewer Draw",
+      "Edges"
+    ],
+    [
+      "Box",
+      "Pols",
+      "Viewer Draw",
+      "Polygons"
+    ]
+  ],
+  "process": [
+    "Matrix In",
+    "Box"
+  ],
+  "checks": [
+    {
+      "node": "Box",
+      "socket": "Vers",
+      "count": 8,
+      "bounds": [
+        [
+          -2.5,
+          -1.5,
+          -0.5
+        ],
+        [
+          2.5,
+          1.5,
+          0.5
+        ]
+      ]
+    },
+    {
+      "node": "Box",
+      "socket": "Edgs",
+      "count": 12
+    },
+    {
+      "node": "Box",
+      "socket": "Pols",
+      "count": 6
+    }
+  ]
+}
