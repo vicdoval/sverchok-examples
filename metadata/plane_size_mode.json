@@ -1,0 +1,9 @@
+{
+  "examples": {
+    "json_examples/Examples Node Studies/plane_size_mode.json": {
+      "title": "Plane — Grid by size and vertex count",
+      "description": "Documentation-inspired 6 × 4 grid with 4 × 3 vertices; numerical values selected for a clear example, not an exact screenshot reproduction.",
+      "documentation": "https://nortikin.github.io/sverchok/docs/nodes/generator/plane_mk3.html"
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "export_version": "0.079",
+  "nodes": {
+    "Plane": {
+      "bl_idname": "SvPlaneNodeMk3",
+      "location": [
+        0,
+        120
+      ],
+      "width": 190,
+      "height": 100,
+      "hide": false,
+      "label": "",
+      "params": {
+        "dimension_mode": "SIZE",
+        "direction": "XY",
+        "numx": 4,
+        "numy": 3,
+        "sizex": 6,
+        "sizey": 4,
+        "center": true
+      }
+    },
+    "Viewer Draw": {
+      "bl_idname": "SvViewerDrawMk4",
+      "location": [
+        290,
+        120
+      ],
+      "width": 190,
+      "height": 100,
+      "hide": false,
+      "label": "",
+      "params": {
+        "display_verts": true,
+        "display_edges": true,
+        "display_faces": true
+      }
+    }
+  },
+  "update_lists": [
+    [
+      "Plane",
+      "Vertices",
+      "Viewer Draw",
+      "Vertices"
+    ],
+    [
+      "Plane",
+      "Edges",
+      "Viewer Draw",
+      "Edges"
+    ],
+    [
+      "Plane",
+      "Polygons",
+      "Viewer Draw",
+      "Polygons"
+    ]
+  ],
+  "framed_nodes": {},
+  "groups": {}
+}
