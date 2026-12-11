@@ -1,0 +1,279 @@
+{
+  "path": "json_examples/Examples Node Studies/Creating Lines.json",
+  "nodes": {
+    "Line": "SvLineNodeMK4",
+    "Viewer Draw": "SvViewerDrawMk4",
+    "Line.001": "SvLineNodeMK4",
+    "Viewer Draw.001": "SvViewerDrawMk4",
+    "Matrix In": "SvMatrixInNodeMK4",
+    "Line.002": "SvLineNodeMK4",
+    "Viewer Draw.002": "SvViewerDrawMk4",
+    "Matrix In.001": "SvMatrixInNodeMK4",
+    "List Input": "SvListInputNodeMK2",
+    "Line.003": "SvLineNodeMK4",
+    "Viewer Draw.003": "SvViewerDrawMk4",
+    "Matrix In.002": "SvMatrixInNodeMK4",
+    "List Input.001": "SvListInputNodeMK2",
+    "Line.004": "SvLineNodeMK4",
+    "Viewer Draw.004": "SvViewerDrawMk4",
+    "Line.005": "SvLineNodeMK4",
+    "Viewer Draw.005": "SvViewerDrawMk4",
+    "Frame": "NodeFrame",
+    "Frame.001": "NodeFrame",
+    "Frame.002": "NodeFrame",
+    "Frame.003": "NodeFrame",
+    "Frame.004": "NodeFrame",
+    "Frame.005": "NodeFrame"
+  },
+  "links": [
+    [
+      "Line",
+      "Verts",
+      "Viewer Draw",
+      "Vertices"
+    ],
+    [
+      "Line",
+      "Edges",
+      "Viewer Draw",
+      "Edges"
+    ],
+    [
+      "Line.001",
+      "Verts",
+      "Viewer Draw.001",
+      "Vertices"
+    ],
+    [
+      "Line.001",
+      "Edges",
+      "Viewer Draw.001",
+      "Edges"
+    ],
+    [
+      "Matrix In",
+      "Matrices",
+      "Viewer Draw.001",
+      "Matrix"
+    ],
+    [
+      "List Input",
+      "data_output",
+      "Line.002",
+      "Steps"
+    ],
+    [
+      "Line.002",
+      "Verts",
+      "Viewer Draw.002",
+      "Vertices"
+    ],
+    [
+      "Line.002",
+      "Edges",
+      "Viewer Draw.002",
+      "Edges"
+    ],
+    [
+      "Matrix In.001",
+      "Matrices",
+      "Viewer Draw.002",
+      "Matrix"
+    ],
+    [
+      "List Input.001",
+      "data_output",
+      "Line.003",
+      "Steps"
+    ],
+    [
+      "Line.003",
+      "Verts",
+      "Viewer Draw.003",
+      "Vertices"
+    ],
+    [
+      "Line.003",
+      "Edges",
+      "Viewer Draw.003",
+      "Edges"
+    ],
+    [
+      "Matrix In.002",
+      "Matrices",
+      "Viewer Draw.003",
+      "Matrix"
+    ],
+    [
+      "Line.004",
+      "Verts",
+      "Viewer Draw.004",
+      "Vertices"
+    ],
+    [
+      "Line.004",
+      "Edges",
+      "Viewer Draw.004",
+      "Edges"
+    ],
+    [
+      "Line.005",
+      "Verts",
+      "Viewer Draw.005",
+      "Vertices"
+    ],
+    [
+      "Line.005",
+      "Edges",
+      "Viewer Draw.005",
+      "Edges"
+    ]
+  ],
+  "process": [
+    "List Input",
+    "List Input.001",
+    "Matrix In",
+    "Matrix In.001",
+    "Matrix In.002",
+    "Line",
+    "Line.001",
+    "Line.002",
+    "Line.003",
+    "Line.004",
+    "Line.005"
+  ],
+  "checks": [
+    {
+      "node": "Line",
+      "socket": "Verts",
+      "count": 5,
+      "bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          10,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "node": "Line",
+      "socket": "Edges",
+      "count": 4
+    },
+    {
+      "node": "Line.001",
+      "socket": "Verts",
+      "count": 5,
+      "bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          10,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "node": "Line.001",
+      "socket": "Edges",
+      "count": 4
+    },
+    {
+      "node": "Line.002",
+      "socket": "Verts",
+      "count": 5,
+      "bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          10,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "node": "Line.002",
+      "socket": "Edges",
+      "count": 4
+    },
+    {
+      "node": "Line.003",
+      "socket": "Verts",
+      "count": 5,
+      "bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          10,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "node": "Line.003",
+      "socket": "Edges",
+      "count": 4
+    },
+    {
+      "node": "Line.004",
+      "socket": "Verts",
+      "count": 5,
+      "bounds": [
+        [
+          0,
+          -15.071067811865476,
+          0
+        ],
+        [
+          7.0710678118654755,
+          -8,
+          0
+        ]
+      ]
+    },
+    {
+      "node": "Line.004",
+      "socket": "Edges",
+      "count": 4
+    },
+    {
+      "node": "Line.005",
+      "socket": "Verts",
+      "count": 5,
+      "bounds": [
+        [
+          0,
+          -17.071067811865476,
+          0
+        ],
+        [
+          7.0710678118654755,
+          -10,
+          0
+        ]
+      ]
+    },
+    {
+      "node": "Line.005",
+      "socket": "Edges",
+      "count": 4
+    }
+  ]
+}
