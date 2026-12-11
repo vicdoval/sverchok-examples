@@ -1,0 +1,11 @@
+{
+  "examples": {
+    "json_examples/Examples Node Studies/Creating Lines.json": {
+      "title": "Creating Lines",
+      "description": "Compare six Line node modes: size and vertex count, uniform spacing, explicit steps, proportional steps, origin and point, and origin and direction.",
+      "preview": "https://vicdoval.github.io/sverchok-examples/assets/previews/creating_lines.webp",
+      "node_tree_image": "https://vicdoval.github.io/sverchok-examples/assets/previews/creating_lines.webp",
+      "documentation": "https://nortikin.github.io/sverchok/docs/nodes/generator/line_mk4.html"
+    }
+  }
+}
