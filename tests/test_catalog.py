@@ -15,6 +15,31 @@ class CatalogueTests(unittest.TestCase):
         for data in (old, new):
             self.assertEqual(node_info(data), [{"id": "SvTestNode", "names": ["A", "B", "Test"]}])
 
+    def test_layout_helpers_are_not_indexed(self):
+        tree = {"main_tree": {"nodes": {
+            "Frame": {"bl_idname": "NodeFrame", "label": "Layout"},
+            "Reroute": {"bl_idname": "NodeReroute"},
+            "Actual": {"bl_idname": "SvTestNode"},
+        }, "groups": {"Group": {"nodes": [
+            {"name": "Nested frame", "bl_idname": "NodeFrame"},
+            {"name": "Nested reroute", "bl_idname": "NodeReroute"},
+            {"name": "Nested", "bl_idname": "SvTestNode"},
+            {"name": "Frame", "bl_idname": "SvOtherNode"},
+        ]}}}}
+        expected = [
+            {"id": "SvOtherNode", "names": ["Frame"]},
+            {"id": "SvTestNode", "names": ["Actual", "Nested"]},
+        ]
+        self.assertEqual(node_info(tree), expected)
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "tree.json"
+            path.write_text(json.dumps(tree), encoding="utf-8")
+            self.assertEqual(inspect_file(path), expected)
+            archive = path.with_suffix(".zip")
+            with zipfile.ZipFile(archive, "w") as z:
+                z.write(path, "tree.json")
+            self.assertEqual(inspect_file(archive), expected)
+
     def test_json_and_zip(self):
         tree = {"nodes": {"A": {"bl_idname": "SvTestNode"}}}
         with tempfile.TemporaryDirectory() as temp:

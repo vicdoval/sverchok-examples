@@ -11,6 +11,8 @@ from documentation_inventory import write_inventory
 
 HERE = Path(__file__).resolve().parent
 LIMIT = 16_000_000
+# Layout helpers are not functional node types in the public catalogue.
+EXCLUDED_NODE_TYPES = frozenset({"NodeFrame", "NodeReroute"})
 
 
 def git(root, *args):
@@ -30,7 +32,10 @@ def node_info(obj):
                 pairs = ()
             for name, node in pairs:
                 if isinstance(node, dict) and isinstance(node.get("bl_idname"), str):
-                    names = found.setdefault(node["bl_idname"], set())
+                    node_type = node["bl_idname"]
+                    if node_type in EXCLUDED_NODE_TYPES:
+                        continue
+                    names = found.setdefault(node_type, set())
                     names.update(x for x in (name, node.get("label")) if isinstance(x, str) and x)
             for x in v.values():
                 walk(x)
