@@ -1,0 +1,32 @@
+{
+  "examples": {
+    "json_examples/Examples Node Studies/line_doc_uniform_spacing.json": {
+      "title": "Line — Uniform spacing",
+      "description": "Four vertices with unit spacing; the step list and output coordinates and edges are visible. Documentation reference image; exact visual correspondence not yet reviewed.",
+      "preview": "https://user-images.githubusercontent.com/14288520/198871911-350fbb39-c61b-4236-9ea7-f3ce4aeaac2e.png",
+      "node_tree_image": "https://user-images.githubusercontent.com/14288520/198871911-350fbb39-c61b-4236-9ea7-f3ce4aeaac2e.png",
+      "documentation": "https://nortikin.github.io/sverchok/docs/nodes/generator/line_mk4.html#example-of-usage"
+    },
+    "json_examples/Examples Node Studies/line_doc_variable_steps.json": {
+      "title": "Line — Variable steps",
+      "description": "Unequal distances between consecutive vertices; the example values are illustrative. Documentation reference image; exact visual correspondence not yet reviewed.",
+      "preview": "https://user-images.githubusercontent.com/14288520/188505926-6df53a6f-c74c-42d3-b663-e5285e501729.png",
+      "node_tree_image": "https://user-images.githubusercontent.com/14288520/188505926-6df53a6f-c74c-42d3-b663-e5285e501729.png",
+      "documentation": "https://nortikin.github.io/sverchok/docs/nodes/generator/line_mk4.html#example-of-usage"
+    },
+    "json_examples/Examples Node Studies/line_doc_multiple_lines.json": {
+      "title": "Line — Multiple lines from lists",
+      "description": "Generate three separated lines from lists of vertex counts and origins; inspect vertices, edges and list lengths. Illustrative values. Documentation reference image; exact visual correspondence not yet reviewed.",
+      "preview": "https://user-images.githubusercontent.com/14288520/188505934-2d16c5e3-7392-40ab-9a84-6c8e91bda75a.png",
+      "node_tree_image": "https://user-images.githubusercontent.com/14288520/188505934-2d16c5e3-7392-40ab-9a84-6c8e91bda75a.png",
+      "documentation": "https://nortikin.github.io/sverchok/docs/nodes/generator/line_mk4.html#example-of-usage"
+    },
+    "json_examples/Examples Node Studies/line_doc_face_normals.json": {
+      "title": "Line — Visualizing face normals",
+      "description": "Use IcoSphere face centers and normals as origin and direction for short lines. Illustrative sphere and line dimensions. Documentation reference image; exact visual correspondence not yet reviewed.",
+      "preview": "https://user-images.githubusercontent.com/14288520/188507605-ffcd79cf-498d-4fcd-8ac1-a5f7966aacd0.png",
+      "node_tree_image": "https://user-images.githubusercontent.com/14288520/188507605-ffcd79cf-498d-4fcd-8ac1-a5f7966aacd0.png",
+      "documentation": "https://nortikin.github.io/sverchok/docs/nodes/generator/line_mk4.html#example-of-usage"
+    }
+  }
+}

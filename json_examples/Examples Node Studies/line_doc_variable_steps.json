@@ -1,0 +1,129 @@
+{
+  "export_version": "1.0",
+  "main_tree": {
+    "nodes": {
+      "List Input": {
+        "bl_idname": "SvListInputNodeMK2",
+        "attributes": {
+          "location": [
+            -300,
+            100
+          ],
+          "width": 190,
+          "label": "Step lengths"
+        },
+        "properties": {
+          "float_list_counter": 4,
+          "float_list_items": [
+            {
+              "elem": 1
+            },
+            {
+              "elem": 2
+            },
+            {
+              "elem": 3
+            },
+            {
+              "elem": 2
+            }
+          ],
+          "list_items_type": "FLOAT_LIST_MODE"
+        }
+      },
+      "Line": {
+        "bl_idname": "SvLineNodeMK4",
+        "attributes": {
+          "location": [
+            0,
+            100
+          ],
+          "width": 190
+        },
+        "properties": {
+          "length_mode": "Step",
+          "direction": "X"
+        }
+      },
+      "Viewer Draw": {
+        "bl_idname": "SvViewerDrawMk4",
+        "attributes": {
+          "location": [
+            300,
+            100
+          ],
+          "width": 190
+        },
+        "properties": {
+          "display_verts": true,
+          "display_edges": true,
+          "display_faces": false,
+          "point_size": 9,
+          "line_width": 3
+        }
+      },
+      "Stethoscope Vertices": {
+        "bl_idname": "SvStethoscopeNodeMK2",
+        "attributes": {
+          "location": [
+            300,
+            -220
+          ],
+          "width": 190,
+          "label": "Vertex coordinates"
+        },
+        "properties": {
+          "selected_mode": "text-based",
+          "rounding": 3
+        }
+      },
+      "Stethoscope Edges": {
+        "bl_idname": "SvStethoscopeNodeMK2",
+        "attributes": {
+          "location": [
+            300,
+            -500
+          ],
+          "width": 190,
+          "label": "Edge indices"
+        },
+        "properties": {
+          "selected_mode": "text-based",
+          "rounding": 3
+        }
+      }
+    },
+    "links": [
+      {
+        "from_node": "List Input",
+        "from_socket": "data_output",
+        "to_node": "Line",
+        "to_socket": "Steps"
+      },
+      {
+        "from_node": "Line",
+        "from_socket": "Verts",
+        "to_node": "Viewer Draw",
+        "to_socket": "Vertices"
+      },
+      {
+        "from_node": "Line",
+        "from_socket": "Edges",
+        "to_node": "Viewer Draw",
+        "to_socket": "Edges"
+      },
+      {
+        "from_node": "Line",
+        "from_socket": "Verts",
+        "to_node": "Stethoscope Vertices",
+        "to_socket": "Data"
+      },
+      {
+        "from_node": "Line",
+        "from_socket": "Edges",
+        "to_node": "Stethoscope Edges",
+        "to_socket": "Data"
+      }
+    ]
+  }
+}

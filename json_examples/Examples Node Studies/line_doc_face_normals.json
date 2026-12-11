@@ -1,0 +1,183 @@
+{
+  "export_version": "1.0",
+  "main_tree": {
+    "nodes": {
+      "IcoSphere": {
+        "bl_idname": "SvIcosphereNodeMk2",
+        "attributes": {
+          "location": [
+            -600,
+            180
+          ],
+          "width": 190
+        },
+        "properties": {
+          "subdivisions": 1,
+          "radius": 2,
+          "implementation": "NUMPY"
+        }
+      },
+      "Face Centers": {
+        "bl_idname": "SvComponentAnalyzerNode",
+        "attributes": {
+          "location": [
+            -300,
+            200
+          ],
+          "width": 190,
+          "label": "Faces / Center"
+        },
+        "properties": {
+          "mode": "Faces",
+          "face_mode": "Center"
+        }
+      },
+      "Face Normals": {
+        "bl_idname": "SvComponentAnalyzerNode",
+        "attributes": {
+          "location": [
+            -300,
+            -120
+          ],
+          "width": 190,
+          "label": "Faces / Normal"
+        },
+        "properties": {
+          "mode": "Faces",
+          "face_mode": "Normal"
+        }
+      },
+      "Line": {
+        "bl_idname": "SvLineNodeMK4",
+        "attributes": {
+          "location": [
+            0,
+            120
+          ],
+          "width": 190
+        },
+        "properties": {
+          "direction": "OD",
+          "length_mode": "Size",
+          "num": 2,
+          "size": 0.5,
+          "split": true
+        }
+      },
+      "Viewer Draw": {
+        "bl_idname": "SvViewerDrawMk4",
+        "attributes": {
+          "location": [
+            300,
+            120
+          ],
+          "width": 190
+        },
+        "properties": {
+          "display_verts": true,
+          "display_edges": true,
+          "display_faces": false,
+          "point_size": 9,
+          "line_width": 3,
+          "edge_color": [
+            1,
+            0.25,
+            0.1,
+            1
+          ]
+        }
+      },
+      "Sphere Viewer": {
+        "bl_idname": "SvViewerDrawMk4",
+        "attributes": {
+          "location": [
+            0,
+            -300
+          ],
+          "width": 190
+        },
+        "properties": {
+          "display_verts": false,
+          "display_edges": true,
+          "display_faces": true,
+          "point_size": 9,
+          "line_width": 3,
+          "polygon_color": [
+            0.3,
+            0.5,
+            0.8,
+            0.5
+          ]
+        }
+      }
+    },
+    "links": [
+      {
+        "from_node": "IcoSphere",
+        "from_socket": "Vertices",
+        "to_node": "Face Centers",
+        "to_socket": "Vertices"
+      },
+      {
+        "from_node": "IcoSphere",
+        "from_socket": "Faces",
+        "to_node": "Face Centers",
+        "to_socket": "Faces"
+      },
+      {
+        "from_node": "IcoSphere",
+        "from_socket": "Vertices",
+        "to_node": "Face Normals",
+        "to_socket": "Vertices"
+      },
+      {
+        "from_node": "IcoSphere",
+        "from_socket": "Faces",
+        "to_node": "Face Normals",
+        "to_socket": "Faces"
+      },
+      {
+        "from_node": "Face Centers",
+        "from_socket": "Center",
+        "to_node": "Line",
+        "to_socket": "Origin"
+      },
+      {
+        "from_node": "Face Normals",
+        "from_socket": "Normal",
+        "to_node": "Line",
+        "to_socket": "Direction"
+      },
+      {
+        "from_node": "Line",
+        "from_socket": "Verts",
+        "to_node": "Viewer Draw",
+        "to_socket": "Vertices"
+      },
+      {
+        "from_node": "Line",
+        "from_socket": "Edges",
+        "to_node": "Viewer Draw",
+        "to_socket": "Edges"
+      },
+      {
+        "from_node": "IcoSphere",
+        "from_socket": "Vertices",
+        "to_node": "Sphere Viewer",
+        "to_socket": "Vertices"
+      },
+      {
+        "from_node": "IcoSphere",
+        "from_socket": "Edges",
+        "to_node": "Sphere Viewer",
+        "to_socket": "Edges"
+      },
+      {
+        "from_node": "IcoSphere",
+        "from_socket": "Faces",
+        "to_node": "Sphere Viewer",
+        "to_socket": "Polygons"
+      }
+    ]
+  }
+}

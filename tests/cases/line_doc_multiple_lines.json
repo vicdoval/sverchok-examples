@@ -1,0 +1,93 @@
+{
+  "path": "json_examples/Examples Node Studies/line_doc_multiple_lines.json",
+  "nodes": {
+    "Vertex Counts": "SvListInputNodeMK2",
+    "Origins": "SvListInputNodeMK2",
+    "Line": "SvLineNodeMK4",
+    "Viewer Draw": "SvViewerDrawMk4",
+    "List Length": "ListLengthNode",
+    "Stethoscope Vertices": "SvStethoscopeNodeMK2",
+    "Stethoscope Edges": "SvStethoscopeNodeMK2",
+    "Stethoscope Length": "SvStethoscopeNodeMK2"
+  },
+  "links": [
+    [
+      "Vertex Counts",
+      "data_output",
+      "Line",
+      "Num"
+    ],
+    [
+      "Origins",
+      "data_output",
+      "Line",
+      "Origin"
+    ],
+    [
+      "Line",
+      "Verts",
+      "Viewer Draw",
+      "Vertices"
+    ],
+    [
+      "Line",
+      "Edges",
+      "Viewer Draw",
+      "Edges"
+    ],
+    [
+      "Line",
+      "Verts",
+      "Stethoscope Vertices",
+      "Data"
+    ],
+    [
+      "Line",
+      "Edges",
+      "Stethoscope Edges",
+      "Data"
+    ],
+    [
+      "Line",
+      "Verts",
+      "List Length",
+      "Data"
+    ],
+    [
+      "List Length",
+      "Length",
+      "Stethoscope Length",
+      "Data"
+    ]
+  ],
+  "process": [
+    "Vertex Counts",
+    "Origins",
+    "Line",
+    "List Length"
+  ],
+  "checks": [
+    {
+      "node": "Line",
+      "socket": "Verts",
+      "count": 3,
+      "bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "node": "Line",
+      "socket": "Edges",
+      "count": 2
+    }
+  ]
+}

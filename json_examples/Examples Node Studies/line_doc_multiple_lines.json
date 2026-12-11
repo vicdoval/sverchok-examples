@@ -1,0 +1,218 @@
+{
+  "export_version": "1.0",
+  "main_tree": {
+    "nodes": {
+      "Vertex Counts": {
+        "bl_idname": "SvListInputNodeMK2",
+        "attributes": {
+          "location": [
+            -320,
+            150
+          ],
+          "width": 190,
+          "label": "Vertices per line"
+        },
+        "properties": {
+          "int_list_counter": 3,
+          "int_list_items": [
+            {
+              "elem": 3
+            },
+            {
+              "elem": 4
+            },
+            {
+              "elem": 5
+            }
+          ],
+          "list_items_type": "INT_LIST_MODE"
+        }
+      },
+      "Origins": {
+        "bl_idname": "SvListInputNodeMK2",
+        "attributes": {
+          "location": [
+            -320,
+            -240
+          ],
+          "width": 190,
+          "label": "Separated origins"
+        },
+        "properties": {
+          "vector_list_counter": 3,
+          "vector_list_items": [
+            {
+              "elem": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "elem": [
+                0,
+                2,
+                0
+              ]
+            },
+            {
+              "elem": [
+                0,
+                4,
+                0
+              ]
+            }
+          ],
+          "list_items_type": "VECTOR_LIST_MODE"
+        }
+      },
+      "Line": {
+        "bl_idname": "SvLineNodeMK4",
+        "attributes": {
+          "location": [
+            0,
+            150
+          ],
+          "width": 190
+        },
+        "properties": {
+          "direction": "OD",
+          "length_mode": "Num",
+          "step": 1,
+          "v3_dir": [
+            1,
+            0,
+            0
+          ],
+          "split": true
+        }
+      },
+      "Viewer Draw": {
+        "bl_idname": "SvViewerDrawMk4",
+        "attributes": {
+          "location": [
+            300,
+            150
+          ],
+          "width": 190
+        },
+        "properties": {
+          "display_verts": true,
+          "display_edges": true,
+          "display_faces": false,
+          "point_size": 9,
+          "line_width": 3
+        }
+      },
+      "List Length": {
+        "bl_idname": "ListLengthNode",
+        "attributes": {
+          "location": [
+            300,
+            -170
+          ],
+          "width": 190,
+          "label": "Vertices per object"
+        },
+        "properties": {
+          "level": 1
+        }
+      },
+      "Stethoscope Vertices": {
+        "bl_idname": "SvStethoscopeNodeMK2",
+        "attributes": {
+          "location": [
+            600,
+            150
+          ],
+          "width": 190,
+          "label": "Vertex lists"
+        },
+        "properties": {
+          "selected_mode": "text-based",
+          "rounding": 3
+        }
+      },
+      "Stethoscope Edges": {
+        "bl_idname": "SvStethoscopeNodeMK2",
+        "attributes": {
+          "location": [
+            600,
+            -160
+          ],
+          "width": 190,
+          "label": "Edge lists"
+        },
+        "properties": {
+          "selected_mode": "text-based",
+          "rounding": 3
+        }
+      },
+      "Stethoscope Length": {
+        "bl_idname": "SvStethoscopeNodeMK2",
+        "attributes": {
+          "location": [
+            600,
+            -470
+          ],
+          "width": 190,
+          "label": "List lengths"
+        },
+        "properties": {
+          "selected_mode": "text-based",
+          "rounding": 3
+        }
+      }
+    },
+    "links": [
+      {
+        "from_node": "Vertex Counts",
+        "from_socket": "data_output",
+        "to_node": "Line",
+        "to_socket": "Num"
+      },
+      {
+        "from_node": "Origins",
+        "from_socket": "data_output",
+        "to_node": "Line",
+        "to_socket": "Origin"
+      },
+      {
+        "from_node": "Line",
+        "from_socket": "Verts",
+        "to_node": "Viewer Draw",
+        "to_socket": "Vertices"
+      },
+      {
+        "from_node": "Line",
+        "from_socket": "Edges",
+        "to_node": "Viewer Draw",
+        "to_socket": "Edges"
+      },
+      {
+        "from_node": "Line",
+        "from_socket": "Verts",
+        "to_node": "Stethoscope Vertices",
+        "to_socket": "Data"
+      },
+      {
+        "from_node": "Line",
+        "from_socket": "Edges",
+        "to_node": "Stethoscope Edges",
+        "to_socket": "Data"
+      },
+      {
+        "from_node": "Line",
+        "from_socket": "Verts",
+        "to_node": "List Length",
+        "to_socket": "Data"
+      },
+      {
+        "from_node": "List Length",
+        "from_socket": "Length",
+        "to_node": "Stethoscope Length",
+        "to_socket": "Data"
+      }
+    ]
+  }
+}
