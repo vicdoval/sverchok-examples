@@ -4,7 +4,6 @@
       "title": "Separate Loose by Shared Edges",
       "description": "Select IcoSphere faces using scalar noise sampled at their centers, separate the selected surface into edge-connected islands, and display each island in a random color. Isolated vertices are excluded. Requires Separate Loose Parts MK2 and Viewer Draw+.",
       "preview": "https://github.com/user-attachments/assets/d653c71b-6ee3-4147-abf7-fb7895a8e2eb",
-      "node_tree_image": "https://github.com/user-attachments/assets/d653c71b-6ee3-4147-abf7-fb7895a8e2eb",
       "documentation": "https://nortikin.github.io/sverchok/docs/nodes/modifier_change/mesh_separate.html"
     }
   }

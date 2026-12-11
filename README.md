@@ -26,7 +26,19 @@ The generated site contains an index, a machine-readable catalogue, and a ZIP wi
 
 ## Publishing
 
-In repository Settings > Pages, select GitHub Actions as the source, then run the Build and publish example catalog workflow. The website is published from a Pages artifact rather than a literal gh-pages branch. Existing documentation images are linked by URL rather than copied. New project-owned previews can be published as site assets later; they are not included in the add-on package.
+In repository Settings > Pages, select GitHub Actions as the source, then run the Build and publish example catalog workflow. The website is published from a Pages artifact rather than a literal gh-pages branch. Existing documentation images are linked by URL rather than copied. Project-owned previews are stored in the separate gh-pages branch and included in the Pages artifact, never in the add-on package.
+
+## Optional example images
+
+Store images under `gh-pages:assets/previews/`, not on main. The catalogue automatically matches the exact filename stem (case-sensitive) of the example:
+
+- `Creating Lines.json` with no matching image: text-only card.
+- `Creating Lines.webp`: one preview, no separate node-tree link.
+- `Creating Lines.webp` and `Creating Lines_nodes.webp`: main preview plus a **View node tree** link to the second image.
+
+Supported extensions: .webp, .png, .jpg and .jpeg (lowercase; priority in that order). The two images can have different extensions. A lone _nodes screenshot is displayed as the single preview. If stems are shared by multiple examples, use the unambiguous directory structure `assets/previews/<origin>/<example-path-without-extension>.webp` (e.g. `assets/previews/library/json_examples/Examples Node Studies/Creating Lines.webp`), and the corresponding _nodes image. The scoped filename takes priority over a unique flat filename.
+
+External images from existing documentation still use the optional metadata fields `preview` and `node_tree_image`. Explicit URLs take priority over automatic matching; identical URLs count as one image. To preview locally, check out gh-pages separately (e.g. using git worktree) and run `python build_catalog.py --preview-dir /path/to/gh-pages/assets/previews`. CI fetches these assets before building. For image-only updates, run the Pages workflow manually on main (the weekly build also picks them up).
 
 ## Licensing and safety
 

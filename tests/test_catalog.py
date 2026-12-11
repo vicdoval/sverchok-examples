@@ -3,7 +3,7 @@ import tempfile
 import unittest
 import zipfile
 from pathlib import Path
-from build_catalog import node_info, inspect_file, package_library, apply_metadata
+from build_catalog import node_info, inspect_file, package_library, apply_metadata, apply_preview_files, copy_preview_files
 from documentation_inventory import inspect_rst
 
 
@@ -65,6 +65,61 @@ class CatalogueTests(unittest.TestCase):
         self.assertEqual(rows[0]["preview"], "https://example.org/demo.png")
         with self.assertRaises(ValueError):
             apply_metadata(rows, {"examples": {"missing.json": {}}})
+
+    def test_optional_preview_counts(self):
+        def row(name, **fields):
+            return dict(origin="library", path=f"json_examples/Studies/{name}.json",
+                        preview=None, node_tree_image=None) | fields
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            for name in ("One.png", "Two.webp", "Two_nodes.jpg", "Tree only_nodes.png",
+                         "Ignore.txt", "With space.jpeg"):
+                (root / name).write_bytes(b"fixture")
+            rows = [row("None"), row("One"), row("Two"), row("Tree only"), row("With space")]
+            apply_preview_files(rows, root)
+            self.assertEqual([(r["preview"], r["node_tree_image"]) for r in rows], [
+                (None, None),
+                ("assets/previews/One.png", None),
+                ("assets/previews/Two.webp", "assets/previews/Two_nodes.jpg"),
+                ("assets/previews/Tree%20only_nodes.png", None),
+                ("assets/previews/With%20space.jpeg", None),
+            ])
+            out = root / "site"
+            copy_preview_files(root, out)
+            self.assertTrue((out / "assets/previews/Two_nodes.jpg").exists())
+            self.assertFalse((out / "assets/previews/Ignore.txt").exists())
+
+    def test_external_metadata_and_legacy_duplicates(self):
+        url = "https://example.org/combined.png"
+        rows = [dict(origin="library", path="json_examples/A.json",
+                     preview=url, node_tree_image=url),
+                dict(origin="library", path="json_examples/B.json",
+                     preview=url, node_tree_image="https://example.org/tree.png")]
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "A_nodes.webp").touch()
+            (root / "A.png").touch()
+            apply_preview_files(rows, root)
+            self.assertEqual(rows[0]["preview"], url)
+            self.assertEqual(rows[0]["node_tree_image"], "assets/previews/A_nodes.webp")
+            self.assertEqual(rows[1]["node_tree_image"], "https://example.org/tree.png")
+        rows[0]["node_tree_image"] = url
+        apply_preview_files(rows)
+        self.assertIsNone(rows[0]["node_tree_image"])
+
+    def test_preview_name_collisions(self):
+        rows = [dict(origin=origin, path="json_examples/Studies/Demo.json")
+                for origin in ("library", "sverchok")]
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "Demo.webp").touch()
+            scoped = root / "library/json_examples/Studies/Demo.png"
+            scoped.parent.mkdir(parents=True)
+            scoped.touch()
+            apply_preview_files(rows, root)
+            self.assertEqual(rows[0]["preview"],
+                             "assets/previews/library/json_examples/Studies/Demo.png")
+            self.assertIsNone(rows[1].get("preview"))
 
     def test_package(self):
         with tempfile.TemporaryDirectory() as temp:
