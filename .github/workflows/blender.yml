@@ -40,3 +40,12 @@ jobs:
         env:
           BLENDER_USER_SCRIPTS: ${{ runner.temp }}/sv-scripts
         run: blender-install/blender -b --factory-startup --python-exit-code 1 --python tests/blender_examples.py
+
+      # The MK2 example requires the development revision until it lands upstream.
+      - name: Validate Separate Loose Parts MK2 example
+        env:
+          BLENDER_USER_SCRIPTS: ${{ runner.temp }}/sv-scripts
+        run: |
+          git -C "$RUNNER_TEMP/sv-scripts/addons/sverchok" fetch --depth 1 https://github.com/vicdoval/sverchok.git c1dff4d3f01aa753e2df672f270226813433249f
+          git -C "$RUNNER_TEMP/sv-scripts/addons/sverchok" checkout --detach FETCH_HEAD
+          blender-install/blender -b --factory-startup --python-exit-code 1 --python tests/blender_separate_loose.py
