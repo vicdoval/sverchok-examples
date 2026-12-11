@@ -11,8 +11,16 @@ def verify_tree(tree, spec):
     assert {n.name: n.bl_idname for n in tree.nodes} == expected
     links = sorted([l.from_node.name, l.from_socket.name, l.to_node.name, l.to_socket.name] for l in tree.links)
     assert links == sorted(spec["links"]), (links, spec["links"])
+    # Sverchok caches inputs and outputs separately. Use the real evaluator
+    # to propagate links, apply socket conversions and expose processing errors.
+    from sverchok.core.update_system import SearchTree
+    evaluator = SearchTree(tree)
+    for node in tree.nodes:
+        for socket in (*node.inputs, *node.outputs):
+            socket.sv_forget()
     for name in spec["process"]:
-        tree.nodes[name].process()
+        print(f"Evaluate {tree.name}: {name}", flush=True)
+        evaluator.update_node(tree.nodes[name], suppress=False)
     for check in spec["checks"]:
         output = tree.nodes[check["node"]].outputs[check["socket"]].sv_get(deepcopy=False)
         group = output[0]
