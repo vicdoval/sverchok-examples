@@ -1,0 +1,70 @@
+{
+  "path": "json_examples/Examples Node Studies/line_doc_uniform_spacing.json",
+  "nodes": {
+    "List Input": "SvListInputNodeMK2",
+    "Line": "SvLineNodeMK4",
+    "Viewer Draw": "SvViewerDrawMk4",
+    "Stethoscope Vertices": "SvStethoscopeNodeMK2",
+    "Stethoscope Edges": "SvStethoscopeNodeMK2"
+  },
+  "links": [
+    [
+      "List Input",
+      "data_output",
+      "Line",
+      "Steps"
+    ],
+    [
+      "Line",
+      "Verts",
+      "Viewer Draw",
+      "Vertices"
+    ],
+    [
+      "Line",
+      "Edges",
+      "Viewer Draw",
+      "Edges"
+    ],
+    [
+      "Line",
+      "Verts",
+      "Stethoscope Vertices",
+      "Data"
+    ],
+    [
+      "Line",
+      "Edges",
+      "Stethoscope Edges",
+      "Data"
+    ]
+  ],
+  "process": [
+    "List Input",
+    "Line"
+  ],
+  "checks": [
+    {
+      "node": "Line",
+      "socket": "Verts",
+      "count": 4,
+      "bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "node": "Line",
+      "socket": "Edges",
+      "count": 3
+    }
+  ]
+}

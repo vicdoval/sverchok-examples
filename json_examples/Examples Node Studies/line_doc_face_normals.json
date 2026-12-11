@@ -1,0 +1,455 @@
+{
+  "export_version": "1.0",
+  "main_tree": {
+    "nodes": {
+      "IcoSphere": {
+        "bl_idname": "SvIcosphereNodeMk2",
+        "attributes": {
+          "location": [
+            -600,
+            180
+          ],
+          "width": 190
+        },
+        "properties": {
+          "subdivisions": 1,
+          "radius": 2,
+          "implementation": "NUMPY"
+        },
+        "inputs": {
+          "Subdivisions": {
+            "bl_idname": "SvStringsSocket",
+            "name": "Subdivisions",
+            "properties": {
+              "prop_name": "subdivisions"
+            }
+          },
+          "Radius": {
+            "bl_idname": "SvStringsSocket",
+            "name": "Radius",
+            "properties": {
+              "prop_name": "radius"
+            }
+          }
+        },
+        "outputs": {
+          "Vertices": {
+            "bl_idname": "SvVerticesSocket",
+            "name": "Vertices"
+          },
+          "Edges": {
+            "bl_idname": "SvStringsSocket",
+            "name": "Edges"
+          },
+          "Faces": {
+            "bl_idname": "SvStringsSocket",
+            "name": "Faces"
+          }
+        }
+      },
+      "Face Centers": {
+        "bl_idname": "SvComponentAnalyzerNode",
+        "attributes": {
+          "location": [
+            -300,
+            200
+          ],
+          "width": 190,
+          "label": "Faces / Center"
+        },
+        "properties": {
+          "mode": "Faces",
+          "face_mode": "Center"
+        },
+        "inputs": {
+          "Vertices": {
+            "bl_idname": "SvVerticesSocket",
+            "name": "Vertices"
+          },
+          "Edges": {
+            "bl_idname": "SvStringsSocket",
+            "name": "Edges",
+            "attributes": {
+              "hide": true
+            }
+          },
+          "Faces": {
+            "bl_idname": "SvStringsSocket",
+            "name": "Faces"
+          }
+        },
+        "outputs": {
+          "Center": {
+            "bl_idname": "SvVerticesSocket",
+            "name": "Center"
+          },
+          "Faces": {
+            "bl_idname": "SvVerticesSocket",
+            "name": "Faces",
+            "attributes": {
+              "hide": true
+            }
+          },
+          "Mask": {
+            "bl_idname": "SvVerticesSocket",
+            "name": "Mask",
+            "attributes": {
+              "hide": true
+            }
+          }
+        }
+      },
+      "Face Normals": {
+        "bl_idname": "SvComponentAnalyzerNode",
+        "attributes": {
+          "location": [
+            -300,
+            -120
+          ],
+          "width": 190,
+          "label": "Faces / Normal"
+        },
+        "properties": {
+          "mode": "Faces",
+          "face_mode": "Normal"
+        },
+        "inputs": {
+          "Vertices": {
+            "bl_idname": "SvVerticesSocket",
+            "name": "Vertices"
+          },
+          "Edges": {
+            "bl_idname": "SvStringsSocket",
+            "name": "Edges",
+            "attributes": {
+              "hide": true
+            }
+          },
+          "Faces": {
+            "bl_idname": "SvStringsSocket",
+            "name": "Faces"
+          }
+        },
+        "outputs": {
+          "Normal": {
+            "bl_idname": "SvVerticesSocket",
+            "name": "Normal"
+          },
+          "Faces": {
+            "bl_idname": "SvVerticesSocket",
+            "name": "Faces",
+            "attributes": {
+              "hide": true
+            }
+          },
+          "Mask": {
+            "bl_idname": "SvVerticesSocket",
+            "name": "Mask",
+            "attributes": {
+              "hide": true
+            }
+          }
+        }
+      },
+      "Line": {
+        "bl_idname": "SvLineNodeMK4",
+        "attributes": {
+          "location": [
+            0,
+            120
+          ],
+          "width": 190
+        },
+        "properties": {
+          "direction": "OD",
+          "length_mode": "Size",
+          "num": 2,
+          "size": 0.5,
+          "split": true
+        },
+        "inputs": {
+          "Num": {
+            "bl_idname": "SvStringsSocket",
+            "name": "Num",
+            "properties": {
+              "prop_name": "num"
+            }
+          },
+          "Steps": {
+            "bl_idname": "SvStringsSocket",
+            "name": "Steps",
+            "attributes": {
+              "hide": true
+            },
+            "properties": {
+              "prop_name": "step"
+            }
+          },
+          "Size": {
+            "bl_idname": "SvStringsSocket",
+            "name": "Size",
+            "properties": {
+              "prop_name": "size"
+            }
+          },
+          "Origin": {
+            "bl_idname": "SvVerticesSocket",
+            "name": "Origin",
+            "properties": {
+              "prop_name": "v3_origin",
+              "expanded": true
+            }
+          },
+          "Direction": {
+            "bl_idname": "SvVerticesSocket",
+            "name": "Direction",
+            "properties": {
+              "prop_name": "v3_dir",
+              "expanded": true
+            }
+          }
+        },
+        "outputs": {
+          "Verts": {
+            "bl_idname": "SvVerticesSocket",
+            "name": "Verts"
+          },
+          "Edges": {
+            "bl_idname": "SvStringsSocket",
+            "name": "Edges"
+          }
+        }
+      },
+      "Viewer Draw": {
+        "bl_idname": "SvViewerDrawMk4",
+        "attributes": {
+          "location": [
+            300,
+            120
+          ],
+          "width": 190
+        },
+        "properties": {
+          "display_verts": true,
+          "display_edges": true,
+          "display_faces": false,
+          "point_size": 9,
+          "line_width": 3,
+          "edge_color": [
+            1,
+            0.25,
+            0.1,
+            1
+          ]
+        },
+        "inputs": {
+          "Vertices": {
+            "bl_idname": "SvVerticesSocket",
+            "name": "Vertices",
+            "properties": {
+              "custom_draw": "draw_property_socket"
+            }
+          },
+          "Edges": {
+            "bl_idname": "SvStringsSocket",
+            "name": "Edges",
+            "properties": {
+              "custom_draw": "draw_property_socket"
+            }
+          },
+          "Polygons": {
+            "bl_idname": "SvStringsSocket",
+            "name": "Polygons"
+          },
+          "Matrix": {
+            "bl_idname": "SvMatrixSocket",
+            "name": "Matrix"
+          },
+          "Vector Color": {
+            "bl_idname": "SvColorSocket",
+            "name": "Vector Color",
+            "properties": {
+              "custom_draw": "draw_color_socket",
+              "prop_name": "vector_color"
+            }
+          },
+          "Edge Color": {
+            "bl_idname": "SvColorSocket",
+            "name": "Edge Color",
+            "properties": {
+              "custom_draw": "draw_color_socket",
+              "prop_name": "edge_color"
+            }
+          },
+          "Polygon Color": {
+            "bl_idname": "SvColorSocket",
+            "name": "Polygon Color",
+            "properties": {
+              "custom_draw": "draw_color_socket",
+              "prop_name": "polygon_color"
+            }
+          },
+          "attrs": {
+            "bl_idname": "SvStringsSocket",
+            "name": "attrs",
+            "attributes": {
+              "hide": true
+            },
+            "properties": {
+              "quick_link_to_node": "SvVDAttrsNodeMk2"
+            }
+          }
+        }
+      },
+      "Sphere Viewer": {
+        "bl_idname": "SvViewerDrawMk4",
+        "attributes": {
+          "location": [
+            0,
+            -300
+          ],
+          "width": 190
+        },
+        "properties": {
+          "display_verts": false,
+          "display_edges": true,
+          "display_faces": true,
+          "point_size": 9,
+          "line_width": 3,
+          "polygon_color": [
+            0.3,
+            0.5,
+            0.8,
+            0.5
+          ]
+        },
+        "inputs": {
+          "Vertices": {
+            "bl_idname": "SvVerticesSocket",
+            "name": "Vertices",
+            "properties": {
+              "custom_draw": "draw_property_socket"
+            }
+          },
+          "Edges": {
+            "bl_idname": "SvStringsSocket",
+            "name": "Edges",
+            "properties": {
+              "custom_draw": "draw_property_socket"
+            }
+          },
+          "Polygons": {
+            "bl_idname": "SvStringsSocket",
+            "name": "Polygons"
+          },
+          "Matrix": {
+            "bl_idname": "SvMatrixSocket",
+            "name": "Matrix"
+          },
+          "Vector Color": {
+            "bl_idname": "SvColorSocket",
+            "name": "Vector Color",
+            "properties": {
+              "custom_draw": "draw_color_socket",
+              "prop_name": "vector_color"
+            }
+          },
+          "Edge Color": {
+            "bl_idname": "SvColorSocket",
+            "name": "Edge Color",
+            "properties": {
+              "custom_draw": "draw_color_socket",
+              "prop_name": "edge_color"
+            }
+          },
+          "Polygon Color": {
+            "bl_idname": "SvColorSocket",
+            "name": "Polygon Color",
+            "properties": {
+              "custom_draw": "draw_color_socket",
+              "prop_name": "polygon_color"
+            }
+          },
+          "attrs": {
+            "bl_idname": "SvStringsSocket",
+            "name": "attrs",
+            "attributes": {
+              "hide": true
+            },
+            "properties": {
+              "quick_link_to_node": "SvVDAttrsNodeMk2"
+            }
+          }
+        }
+      }
+    },
+    "links": [
+      {
+        "from_node": "IcoSphere",
+        "from_socket": "Vertices",
+        "to_node": "Face Centers",
+        "to_socket": "Vertices"
+      },
+      {
+        "from_node": "IcoSphere",
+        "from_socket": "Faces",
+        "to_node": "Face Centers",
+        "to_socket": "Faces"
+      },
+      {
+        "from_node": "IcoSphere",
+        "from_socket": "Vertices",
+        "to_node": "Face Normals",
+        "to_socket": "Vertices"
+      },
+      {
+        "from_node": "IcoSphere",
+        "from_socket": "Faces",
+        "to_node": "Face Normals",
+        "to_socket": "Faces"
+      },
+      {
+        "from_node": "Face Centers",
+        "from_socket": "Center",
+        "to_node": "Line",
+        "to_socket": "Origin"
+      },
+      {
+        "from_node": "Face Normals",
+        "from_socket": "Normal",
+        "to_node": "Line",
+        "to_socket": "Direction"
+      },
+      {
+        "from_node": "Line",
+        "from_socket": "Verts",
+        "to_node": "Viewer Draw",
+        "to_socket": "Vertices"
+      },
+      {
+        "from_node": "Line",
+        "from_socket": "Edges",
+        "to_node": "Viewer Draw",
+        "to_socket": "Edges"
+      },
+      {
+        "from_node": "IcoSphere",
+        "from_socket": "Vertices",
+        "to_node": "Sphere Viewer",
+        "to_socket": "Vertices"
+      },
+      {
+        "from_node": "IcoSphere",
+        "from_socket": "Edges",
+        "to_node": "Sphere Viewer",
+        "to_socket": "Edges"
+      },
+      {
+        "from_node": "IcoSphere",
+        "from_socket": "Faces",
+        "to_node": "Sphere Viewer",
+        "to_socket": "Polygons"
+      }
+    ]
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "path": "json_examples/Examples Node Studies/line_doc_face_normals.json",
+  "nodes": {
+    "IcoSphere": "SvIcosphereNodeMk2",
+    "Face Centers": "SvComponentAnalyzerNode",
+    "Face Normals": "SvComponentAnalyzerNode",
+    "Line": "SvLineNodeMK4",
+    "Viewer Draw": "SvViewerDrawMk4",
+    "Sphere Viewer": "SvViewerDrawMk4"
+  },
+  "links": [
+    [
+      "IcoSphere",
+      "Vertices",
+      "Face Centers",
+      "Vertices"
+    ],
+    [
+      "IcoSphere",
+      "Faces",
+      "Face Centers",
+      "Faces"
+    ],
+    [
+      "IcoSphere",
+      "Vertices",
+      "Face Normals",
+      "Vertices"
+    ],
+    [
+      "IcoSphere",
+      "Faces",
+      "Face Normals",
+      "Faces"
+    ],
+    [
+      "Face Centers",
+      "Center",
+      "Line",
+      "Origin"
+    ],
+    [
+      "Face Normals",
+      "Normal",
+      "Line",
+      "Direction"
+    ],
+    [
+      "Line",
+      "Verts",
+      "Viewer Draw",
+      "Vertices"
+    ],
+    [
+      "Line",
+      "Edges",
+      "Viewer Draw",
+      "Edges"
+    ],
+    [
+      "IcoSphere",
+      "Vertices",
+      "Sphere Viewer",
+      "Vertices"
+    ],
+    [
+      "IcoSphere",
+      "Edges",
+      "Sphere Viewer",
+      "Edges"
+    ],
+    [
+      "IcoSphere",
+      "Faces",
+      "Sphere Viewer",
+      "Polygons"
+    ]
+  ],
+  "process": [
+    "IcoSphere",
+    "Face Centers",
+    "Face Normals",
+    "Line"
+  ],
+  "checks": [
+    {
+      "node": "Line",
+      "socket": "Verts",
+      "count": 2
+    },
+    {
+      "node": "Line",
+      "socket": "Edges",
+      "count": 1
+    }
+  ]
+}

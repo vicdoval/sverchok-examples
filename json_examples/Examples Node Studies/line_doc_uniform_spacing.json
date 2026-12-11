@@ -1,0 +1,271 @@
+{
+  "export_version": "1.0",
+  "main_tree": {
+    "nodes": {
+      "List Input": {
+        "bl_idname": "SvListInputNodeMK2",
+        "attributes": {
+          "location": [
+            -300,
+            100
+          ],
+          "width": 190,
+          "label": "Step lengths"
+        },
+        "properties": {
+          "float_list_counter": 3,
+          "float_list_items": [
+            {
+              "elem": 1
+            },
+            {
+              "elem": 1
+            },
+            {
+              "elem": 1
+            }
+          ],
+          "list_items_type": "FLOAT_LIST_MODE"
+        },
+        "inputs": {
+          "mask": {
+            "bl_idname": "SvStringsSocket",
+            "name": "mask",
+            "properties": {
+              "label": "Mask",
+              "custom_draw": "draw_mask_in_socket"
+            }
+          }
+        },
+        "outputs": {
+          "data_output": {
+            "bl_idname": "SvStringsSocket",
+            "name": "data_output",
+            "properties": {
+              "label": "Floats"
+            }
+          }
+        }
+      },
+      "Line": {
+        "bl_idname": "SvLineNodeMK4",
+        "attributes": {
+          "location": [
+            0,
+            100
+          ],
+          "width": 190
+        },
+        "properties": {
+          "length_mode": "Step",
+          "direction": "X"
+        },
+        "inputs": {
+          "Num": {
+            "bl_idname": "SvStringsSocket",
+            "name": "Num",
+            "attributes": {
+              "hide": true
+            },
+            "properties": {
+              "prop_name": "num"
+            }
+          },
+          "Steps": {
+            "bl_idname": "SvStringsSocket",
+            "name": "Steps"
+          },
+          "Size": {
+            "bl_idname": "SvStringsSocket",
+            "name": "Size",
+            "attributes": {
+              "hide": true
+            },
+            "properties": {
+              "prop_name": "size"
+            }
+          },
+          "Origin": {
+            "bl_idname": "SvVerticesSocket",
+            "name": "Origin",
+            "attributes": {
+              "hide": true
+            },
+            "properties": {
+              "prop_name": "v3_origin"
+            }
+          },
+          "Direction": {
+            "bl_idname": "SvVerticesSocket",
+            "name": "Direction",
+            "attributes": {
+              "hide": true
+            },
+            "properties": {
+              "prop_name": "v3_dir"
+            }
+          }
+        },
+        "outputs": {
+          "Verts": {
+            "bl_idname": "SvVerticesSocket",
+            "name": "Verts"
+          },
+          "Edges": {
+            "bl_idname": "SvStringsSocket",
+            "name": "Edges"
+          }
+        }
+      },
+      "Viewer Draw": {
+        "bl_idname": "SvViewerDrawMk4",
+        "attributes": {
+          "location": [
+            300,
+            100
+          ],
+          "width": 190
+        },
+        "properties": {
+          "display_verts": true,
+          "display_edges": true,
+          "display_faces": false,
+          "point_size": 9,
+          "line_width": 3
+        },
+        "inputs": {
+          "Vertices": {
+            "bl_idname": "SvVerticesSocket",
+            "name": "Vertices",
+            "properties": {
+              "custom_draw": "draw_property_socket"
+            }
+          },
+          "Edges": {
+            "bl_idname": "SvStringsSocket",
+            "name": "Edges",
+            "properties": {
+              "custom_draw": "draw_property_socket"
+            }
+          },
+          "Polygons": {
+            "bl_idname": "SvStringsSocket",
+            "name": "Polygons"
+          },
+          "Matrix": {
+            "bl_idname": "SvMatrixSocket",
+            "name": "Matrix"
+          },
+          "Vector Color": {
+            "bl_idname": "SvColorSocket",
+            "name": "Vector Color",
+            "properties": {
+              "custom_draw": "draw_color_socket",
+              "prop_name": "vector_color"
+            }
+          },
+          "Edge Color": {
+            "bl_idname": "SvColorSocket",
+            "name": "Edge Color",
+            "properties": {
+              "custom_draw": "draw_color_socket",
+              "prop_name": "edge_color"
+            }
+          },
+          "Polygon Color": {
+            "bl_idname": "SvColorSocket",
+            "name": "Polygon Color",
+            "properties": {
+              "custom_draw": "draw_color_socket",
+              "prop_name": "polygon_color"
+            }
+          },
+          "attrs": {
+            "bl_idname": "SvStringsSocket",
+            "name": "attrs",
+            "attributes": {
+              "hide": true
+            },
+            "properties": {
+              "quick_link_to_node": "SvVDAttrsNodeMk2"
+            }
+          }
+        }
+      },
+      "Stethoscope Vertices": {
+        "bl_idname": "SvStethoscopeNodeMK2",
+        "attributes": {
+          "location": [
+            300,
+            -220
+          ],
+          "width": 190,
+          "label": "Vertex coordinates"
+        },
+        "properties": {
+          "selected_mode": "text-based",
+          "rounding": 3
+        },
+        "inputs": {
+          "Data": {
+            "bl_idname": "SvStringsSocket",
+            "name": "Data"
+          }
+        }
+      },
+      "Stethoscope Edges": {
+        "bl_idname": "SvStethoscopeNodeMK2",
+        "attributes": {
+          "location": [
+            300,
+            -500
+          ],
+          "width": 190,
+          "label": "Edge indices"
+        },
+        "properties": {
+          "selected_mode": "text-based",
+          "rounding": 3
+        },
+        "inputs": {
+          "Data": {
+            "bl_idname": "SvStringsSocket",
+            "name": "Data"
+          }
+        }
+      }
+    },
+    "links": [
+      {
+        "from_node": "List Input",
+        "from_socket": "data_output",
+        "to_node": "Line",
+        "to_socket": "Steps"
+      },
+      {
+        "from_node": "Line",
+        "from_socket": "Verts",
+        "to_node": "Viewer Draw",
+        "to_socket": "Vertices"
+      },
+      {
+        "from_node": "Line",
+        "from_socket": "Edges",
+        "to_node": "Viewer Draw",
+        "to_socket": "Edges"
+      },
+      {
+        "from_node": "Line",
+        "from_socket": "Verts",
+        "to_node": "Stethoscope Vertices",
+        "to_socket": "Data"
+      },
+      {
+        "from_node": "Line",
+        "from_socket": "Edges",
+        "to_node": "Stethoscope Edges",
+        "to_socket": "Data"
+      }
+    ]
+  }
+}
