@@ -2,6 +2,8 @@
 import argparse
 import json
 import re
+import shutil
+from collections import Counter
 import subprocess
 import tempfile
 import zipfile
@@ -100,6 +102,64 @@ def apply_metadata(entries, metadata):
                 by_path[path][key] = values[key]
 
 
+PREVIEW_EXTENSIONS = (".webp", ".png", ".jpg", ".jpeg")
+NODE_TREE_SUFFIX = "_nodes"
+
+
+def apply_preview_files(entries, preview_dir=None):
+    """Match optional screenshots by the example filename, without network probes.
+
+    Flat filenames are supported when the stem is unique across the catalogue.
+    For collisions (or for explicit organization), use <origin>/<example path
+    without extension>. Explicit metadata URLs take precedence.
+    """
+    preview_dir = Path(preview_dir) if preview_dir is not None else None
+    stems = Counter(Path(e["path"]).stem for e in entries)
+    for entry in entries:
+        path = Path(entry["path"])
+        # Legacy metadata sometimes pointed both roles to one combined screenshot.
+        if entry.get("node_tree_image") == entry.get("preview"):
+            entry["node_tree_image"] = None
+        if preview_dir is not None:
+            scoped = Path(entry["origin"]) / path.with_suffix("")
+            candidates = [scoped]
+            if stems[path.stem] == 1:
+                candidates.append(Path(path.stem))
+            for field, suffix in (("preview", ""), ("node_tree_image", NODE_TREE_SUFFIX)):
+                if entry.get(field):
+                    continue
+                for candidate in candidates:
+                    for ext in PREVIEW_EXTENSIONS:
+                        relative = candidate.parent / (candidate.name + suffix + ext)
+                        image = preview_dir / relative
+                        if image.is_file() and not image.is_symlink() and image.resolve().is_relative_to(preview_dir.resolve()):
+                            entry[field] = "assets/previews/" + quote(relative.as_posix(), safe="/")
+                            break
+                    if entry.get(field):
+                        break
+        # A tree-only screenshot is still a valid single-image example.
+        if not entry.get("preview") and entry.get("node_tree_image"):
+            entry["preview"] = entry.pop("node_tree_image")
+            entry["node_tree_image"] = None
+        if entry.get("node_tree_image") == entry.get("preview"):
+            entry["node_tree_image"] = None
+
+
+def copy_preview_files(preview_dir, out):
+    """Copy only supported regular images into the website, never the add-on."""
+    if preview_dir is None:
+        return
+    root = Path(preview_dir).resolve()
+    for path in sorted(root.rglob("*")):
+        if path.suffix.lower() not in PREVIEW_EXTENSIONS or not path.is_file() or path.is_symlink():
+            continue
+        if not path.resolve().is_relative_to(root):
+            continue
+        target = out / "assets" / "previews" / path.relative_to(root)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(path, target)
+
+
 def scan(config, root):
     revision = git(root, "rev-parse", "HEAD").decode().strip()
     entries = []
@@ -155,6 +215,7 @@ def package_library(out):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, default=HERE / "site")
+    parser.add_argument("--preview-dir", type=Path, help="Local copy of gh-pages/assets/previews")
     parser.add_argument("--checkout", action="append", default=[], metavar="ID=PATH")
     args = parser.parse_args()
     overrides = dict(x.split("=", 1) for x in args.checkout)
@@ -187,7 +248,9 @@ def main():
             raise ValueError(f"Duplicate metadata: {overlap}")
         metadata["examples"].update(extra)
     apply_metadata(entries, metadata)
+    apply_preview_files(entries, args.preview_dir)
     write_site(sources, entries, args.out)
+    copy_preview_files(args.preview_dir, args.out)
     package_library(args.out)
     print(f'{len(entries)} examples; {sum(e["nodes"] is not None for e in entries)} with node metadata')
 

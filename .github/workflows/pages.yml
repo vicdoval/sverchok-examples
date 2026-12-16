@@ -20,11 +20,12 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -v
-      - run: python build_catalog.py
-      - name: Include previews from gh-pages
+      - name: Fetch previews from gh-pages
         run: |
+          mkdir -p "$RUNNER_TEMP/preview-source"
           git fetch --depth=1 origin gh-pages
-          git archive FETCH_HEAD assets | tar -x -C site
+          git archive FETCH_HEAD assets/previews | tar -x -C "$RUNNER_TEMP/preview-source"
+      - run: python build_catalog.py --preview-dir "$RUNNER_TEMP/preview-source/assets/previews"
       - uses: actions/upload-artifact@v4
         with:
           name: sverchok-examples-addon
