@@ -22,6 +22,11 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -v
+      - name: Test image viewer in Chromium
+        run: |
+          python -m pip install playwright==1.51.0
+          python -m playwright install --with-deps chromium
+          PYTHONPATH=. python tests/browser_image_viewer.py
       - name: Fetch previews from gh-pages
         run: |
           mkdir -p "$RUNNER_TEMP/preview-source"
