@@ -4,7 +4,7 @@ An open-source example library and searchable catalogue for Sverchok and its eco
 
 ## Two complementary components
 
-**Offline library:** an optional Blender add-on without custom nodes. It registers its own example categories in Sverchok's existing Examples menu. It is not a replacement for the examples bundled with Sverchok or its extensions. The initial infrastructure contains no original example trees yet.
+**Offline library:** an optional Blender add-on without custom nodes. It registers its own example categories in Sverchok's existing Examples menu. It is not a replacement for the examples bundled with Sverchok or its extensions. Some examples require development versions of Sverchok; see the catalogue descriptions.
 
 **Online catalogue:** a GitHub Pages website indexing examples from this library, Sverchok, Open3D, Extra, PyNite and TopologicSverchok. Search by title, category, node type or file format, and download individual examples directly from their source repository. External examples are not bundled in the add-on.
 
@@ -38,7 +38,7 @@ Store images under `gh-pages:assets/previews/`, not on main. The catalogue autom
 
 Supported extensions: .webp, .png, .jpg and .jpeg (lowercase; priority in that order). The two images can have different extensions. A lone _nodes screenshot is displayed as the single preview. If stems are shared by multiple examples, use the unambiguous directory structure `assets/previews/<origin>/<example-path-without-extension>.webp` (e.g. `assets/previews/library/json_examples/Examples Node Studies/Creating Lines.webp`), and the corresponding _nodes image. The scoped filename takes priority over a unique flat filename.
 
-External images from existing documentation still use the optional metadata fields `preview` and `node_tree_image`. Explicit URLs take priority over automatic matching; identical URLs count as one image. To preview locally, check out gh-pages separately (e.g. using git worktree) and run `python build_catalog.py --preview-dir /path/to/gh-pages/assets/previews`. CI fetches these assets before building. For image-only updates, run the Pages workflow manually on main (the weekly build also picks them up).
+External images from existing documentation still use the optional metadata fields `preview` and `node_tree_image`. Explicit URLs take priority over automatic matching; identical URLs count as one image. To preview locally, check out gh-pages separately (e.g. using git worktree) and run `python build_catalog.py --preview-dir /path/to/gh-pages/assets/previews`. CI fetches these assets before building. Image-only pushes to gh-pages automatically rebuild and publish the catalogue from main. The asset branch is never used as the add-on source.
 
 ## Licensing and safety
 
@@ -52,3 +52,7 @@ The catalogue build produces documentation_candidates.json by inspecting the Exa
 Store reviewed metadata in example_metadata.json under the exact library-relative file path, with title, description, preview (the original documentation image URL), optional node_tree_image, and documentation (the reference page). Reuse original public image URLs rather than copying the binary files. If an old screenshot no longer represents current behavior, update it or mark the example as adapted instead of claiming an exact reproduction.
 
 Use stable links to the example in the catalogue for documentation, with an individual direct-download link once the example is published. Preserve the existing examples in core Sverchok. Private repositories are deliberately excluded from the public index and must not be accessed using CI credentials.
+
+## Development examples
+
+Bisect - Reconstruct Vert Data requires the unmerged Bisect MK2 and nested-index List Item. CI validates it separately against vicdoval/sverchok commit cdf6bef2dd908c07b51501a9b23aee46d249e847. The stable test suite retains its existing revision. Update the development pin and consolidate the test after upstream integration.
