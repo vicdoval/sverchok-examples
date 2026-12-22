@@ -5,7 +5,7 @@ import math
 import bpy
 
 ROOT = Path(__file__).resolve().parents[1]
-PATH = ROOT / "json_examples/Examples Node Studies/Bisect - Reconstruct Vert Data.json"
+PATH = ROOT / "json_examples/Mesh/CAD/Bisect/Bisect - Reconstruct Vert Data.json"
 
 
 def verify(tree, source):

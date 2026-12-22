@@ -76,7 +76,9 @@ def main():
     from sverchok.ui import sv_examples_menu
     from sverchok.utils.sv_json_import import JSONImporter
     from sverchok.utils.sv_json_export import JSONExporter
-    assert {p.name for p in FOLDER.glob("*.json")} == EXPECTED.keys()
+    # The reconstruction example has its own attribute-transfer test.
+    expected_files = EXPECTED.keys() | {"Bisect - Reconstruct Vert Data.json"}
+    assert {p.name for p in FOLDER.glob("*.json")} == expected_files
     # The current core's recursive catalogue must index the entire hierarchy.
     if hasattr(sv_examples_menu, "_catalog"):
         paths = {Path(item.filepath).resolve() for item in sv_examples_menu._catalog.examples}
