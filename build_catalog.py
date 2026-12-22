@@ -182,7 +182,8 @@ def scan(config, root):
         repo = config["repo"]
         entries.append({
             "id": config["id"] + ":" + name, "origin": config["id"],
-            "title": title, "category": p.parent.name, "format": fmt,
+            "title": title, "category": ("/".join(p.relative_to(root).parts[1:-1])
+                if config["id"] == "library" and name.startswith("json_examples/") else p.parent.name), "format": fmt,
             "path": name, "repository": repo, "revision": revision,
             "download": f"https://raw.githubusercontent.com/{repo}/{revision}/{urlpath}",
             "source": f"https://github.com/{repo}/blob/{revision}/{urlpath}",

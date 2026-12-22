@@ -1,5 +1,6 @@
 """Optional offline example library for Sverchok. No custom nodes."""
 from pathlib import Path
+from hashlib import sha256
 
 bl_info = {
     "name": "Sverchok Examples",
@@ -23,6 +24,33 @@ def draw_online(self, context):
     self.layout.operator("wm.url_open", text="Browse online examples", icon="URL").url = CATALOG
 
 
+def _register_legacy_folder(bpy, menu, folder, root=False):
+    """Older Sverchok only creates menu entries for immediate categories."""
+    children = sorted(p for p in folder.iterdir() if p.is_dir())
+    child_classes = [_register_legacy_folder(bpy, menu, p) for p in children]
+    if root:
+        # Match the ID expected by the legacy core's category menu.
+        cls = menu.make_submenu_classes(EXAMPLES, folder.name)
+    else:
+        suffix = sha256(folder.relative_to(EXAMPLES).as_posix().encode()).hexdigest()[:20]
+        name = "SV_MT_examples_" + suffix
+        cls = type(name, (bpy.types.Menu,), {
+            "bl_idname": name, "bl_label": folder.name,
+        })
+
+    def draw(self, context):
+        for child in child_classes:
+            self.layout.menu(child.bl_idname, text=child.bl_label, icon="FILE_FOLDER")
+        for path in sorted(folder.iterdir()):
+            if path.is_file() and path.suffix.lower() in {".json", ".zip"}:
+                self.layout.operator("node.tree_importer_silent", text=path.stem).filepath = str(path)
+
+    cls.draw = draw
+    bpy.utils.register_class(cls)
+    _classes.append(cls)
+    return cls
+
+
 def register():
     global _menu
     import bpy
@@ -30,14 +58,12 @@ def register():
     if _menu is not None:
         return
     try:
-        for folder in sorted(EXAMPLES.iterdir()):
-            if folder.is_dir():
-                # Sverchok shares a global namespace for example category menus.
-                if not folder.name.startswith("Examples "):
-                    raise ValueError("Library categories must start with Examples ")
-                cls = menu.make_submenu_classes(EXAMPLES, folder.name)
-                bpy.utils.register_class(cls)
-                _classes.append(cls)
+        # New Sverchok manages provider-scoped menus recursively. Keep a
+        # compatibility path for older releases with flat category menus.
+        if not hasattr(menu, "refresh_examples"):
+            for folder in sorted(EXAMPLES.iterdir()):
+                if folder.is_dir():
+                    _register_legacy_folder(bpy, menu, folder, root=True)
         menu.add_extra_examples(PROVIDER, EXAMPLES)
         menu.SV_MT_LayoutsExamples.append(draw_online)
         _menu = menu
