@@ -58,7 +58,7 @@ jobs:
           git -C "$RUNNER_TEMP/sv-scripts/addons/sverchok" checkout --detach FETCH_HEAD
           blender-install/blender -b --factory-startup --python-exit-code 1 --python tests/blender_bisect.py
 
-      - name: Validate Bisect Mesh/CAD/Bisect examples (development revision)
+      - name: Validate Bisect Examples Node Studies/Mesh/CAD/Bisect examples (development revision)
         env:
           BLENDER_USER_SCRIPTS: ${{ runner.temp }}/sv-scripts
         run: |

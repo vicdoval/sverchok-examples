@@ -1,31 +1,31 @@
 {
   "examples": {
-    "json_examples/Mesh/CAD/Bisect/Cut by two Planes.json": {
+    "json_examples/Examples Node Studies/Mesh/CAD/Bisect/Cut by two Planes.json": {
       "title": "Cut by Two Planes",
       "description": "Compare Between Planes and its Invert option on a box. A centered Z line supplies two parallel cutting points: keep the closed slab or keep the two capped exterior pieces. Requires Bisect MK2 in a development version of Sverchok.",
       "preview": "https://github.com/user-attachments/assets/0b0da8d3-98fa-4a75-843d-f13e90799a29"
     },
-    "json_examples/Mesh/CAD/Bisect/Cutting a Box in two pieces.json": {
+    "json_examples/Examples Node Studies/Mesh/CAD/Bisect/Cutting a Box in two pieces.json": {
       "title": "Cutting a Box in two pieces",
       "description": "Cut a box with a matrix rotated 30 degrees around X; retain both sides in a single mesh and use Face Side to distinguish them by color. Requires Bisect MK2 in a development version of Sverchok.",
       "preview": "https://github.com/user-attachments/assets/3438c508-e36b-4f60-bd9d-bfdad03009e7"
     },
-    "json_examples/Mesh/CAD/Bisect/Section of a Torus.json": {
+    "json_examples/Examples Node Studies/Mesh/CAD/Bisect/Section of a Torus.json": {
       "title": "Section of a Torus",
       "description": "Extract a filled inclined section of a torus, preserving its hole; display independent local 2D contours using Flatten Contours. Requires Bisect MK2 in a development version of Sverchok.",
       "preview": "https://github.com/user-attachments/assets/ba4ca08e-2bf9-4229-9b74-6c3983df237f"
     },
-    "json_examples/Mesh/CAD/Bisect/Sequential Cuts.json": {
+    "json_examples/Examples Node Studies/Mesh/CAD/Bisect/Sequential Cuts.json": {
       "title": "Sequential Cuts",
       "description": "Apply three inclined plane normals successively to a box and cap the retained half after every cut. Requires Bisect MK2 in a development version of Sverchok.",
       "preview": "https://github.com/user-attachments/assets/ae090c9b-141a-4cc4-8304-f15fa2241843"
     },
-    "json_examples/Mesh/CAD/Bisect/Slicing a Box.json": {
+    "json_examples/Examples Node Studies/Mesh/CAD/Bisect/Slicing a Box.json": {
       "title": "Slicing a Box",
       "description": "Generate independent horizontal sections of a box using a centered line and a matrix for each slice. Requires Bisect MK2 in a development version of Sverchok.",
       "preview": "https://github.com/user-attachments/assets/b240461a-5399-4fc0-8814-d3cc1b6af0c3"
     },
-    "json_examples/Mesh/CAD/Bisect/Split a box in two parts.json": {
+    "json_examples/Examples Node Studies/Mesh/CAD/Bisect/Split a box in two parts.json": {
       "title": "Split a box in two parts",
       "description": "Split a box into independently indexed closed halves and scale each about its own bounding-box center for visualization. Requires Bisect MK2 in a development version of Sverchok.",
       "preview": "https://github.com/user-attachments/assets/2155c748-06fb-44be-9000-bfcf46266a90"

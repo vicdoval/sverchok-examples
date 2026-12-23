@@ -1,6 +1,6 @@
 {
   "examples": {
-    "json_examples/Mesh/CAD/Bisect/Bisect - Reconstruct Vert Data.json": {
+    "json_examples/Examples Node Studies/Mesh/CAD/Bisect/Bisect - Reconstruct Vert Data.json": {
       "title": "Bisect - Reconstruct Vert Data",
       "description": "Reconstruct vertex data after cutting a mesh using source indices and weights. Compare weighted interpolation with the maximum of the contributing values. Requires the development Bisect MK2 and nested-index List Item; not yet compatible with stable Sverchok."
     }

@@ -10,7 +10,7 @@ import bpy
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-FOLDER = ROOT / "json_examples/Mesh/CAD/Bisect"
+FOLDER = ROOT / "json_examples/Examples Node Studies/Mesh/CAD/Bisect"
 EXPECTED = {
     "Cut by two Planes.json": {"Bisect MK2": 1, "Bisect MK2.001": 1},
     "Cutting a Box in two pieces.json": {"Bisect MK2": 1},
